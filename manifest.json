@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "joseph.copyparty",
+  "name": "Copyparty Uploader",
+  "version": "1.0.0",
+  "author": "joseph",
+  "license": "MIT",
+  "description": "Upload movie and show folders or episode files to Copyparty via u2c.py.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Copyparty",
+    "description": "Upload movies and shows to Copyparty with parallel u2c.py transfers.",
+    "category": "Files",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "serverUrl": "https://files.josephxcx.duckdns.org",
+      "moviesPath": "movies",
+      "showsPath": "shows",
+      "defaultThreads": 4,
+      "hashCores": 3,
+      "rcloneRemote": "OCIMedia-dav",
+      "notifyOnFinish": true,
+      "defaultDeleteAfterUpload": false,
+      "rememberDeleteToggle": false,
+      "deleteMode": "Trash"
+    },
+    "schema": [
+      {
+        "key": "serverUrl",
+        "type": "string",
+        "label": "Server URL",
+        "defaultValue": "https://files.josephxcx.duckdns.org"
+      },
+      {
+        "key": "moviesPath",
+        "type": "string",
+        "label": "Movies folder path",
+        "defaultValue": "movies"
+      },
+      {
+        "key": "showsPath",
+        "type": "string",
+        "label": "Shows folder path",
+        "defaultValue": "shows"
+      },
+      {
+        "key": "defaultThreads",
+        "type": "integer",
+        "label": "Default parallel connections (-j)",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "defaultValue": 4
+      },
+      {
+        "key": "hashCores",
+        "type": "integer",
+        "label": "Hashing CPU cores (-J)",
+        "min": 1,
+        "max": 16,
+        "step": 1,
+        "defaultValue": 3
+      },
+      {
+        "key": "rcloneRemote",
+        "type": "string",
+        "label": "rclone remote name",
+        "defaultValue": "OCIMedia-dav"
+      },
+      {
+        "key": "notifyOnFinish",
+        "type": "boolean",
+        "label": "Notify when uploads finish",
+        "defaultValue": true
+      },
+      {
+        "key": "defaultDeleteAfterUpload",
+        "type": "boolean",
+        "label": "Default: remove local files after upload",
+        "defaultValue": false,
+        "description": "Starting state of the panel toggle after restarting the shell."
+      },
+      {
+        "key": "rememberDeleteToggle",
+        "type": "boolean",
+        "label": "Remember toggle state across restarts",
+        "defaultValue": false,
+        "description": "When disabled, the cleanup toggle resets to its default on shell restart."
+      },
+      {
+        "key": "deleteMode",
+        "type": "enum",
+        "label": "Local removal method",
+        "options": [
+          "Trash",
+          "Permanent"
+        ],
+        "defaultValue": "Trash",
+        "description": "Trash moves uploaded items to the system Trash via gio; Permanent unlinks them immediately."
+      }
+    ]
+  }
+}
