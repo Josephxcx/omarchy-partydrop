@@ -2,6 +2,26 @@
 
 An [Omarchy](https://omarchy.org/) shell bar widget plugin for uploading movie and TV show folders or episode files to a [Copyparty](https://github.com/9001/copyparty) server using `u2c.py` (up2k resumable chunked uploads).
 
+## Demo
+
+![omarchy-partydrop live demo](assets/demo.gif)
+
+> Full-quality recording: [demo.mp4](assets/demo.mp4)
+
+## Screenshots
+
+| Ready (Full Desktop) | Shows, Connections & New Folder |
+| --- | --- |
+| ![Panel ready](assets/screenshot-panel-ready.png) | ![Shows and new folder options](assets/screenshot-shows-options.png) |
+
+| Active Upload & Queue | Paused Transfer |
+| --- | --- |
+| ![Active upload at 83%](assets/screenshot-uploading.png) | ![Paused transfer](assets/screenshot-paused.png) |
+
+### Completed & Desktop Notification
+
+![Completed queue and notification](assets/screenshot-completed.png)
+
 ## Features
 
 - **Bar widget & upload panel (`Panel.qml`, `CloudUploadIcon.qml`)**: Displays live upload/hashing progress in the Omarchy bar with an expandable transfer panel.
